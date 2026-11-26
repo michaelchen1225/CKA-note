@@ -10,7 +10,7 @@
 
 > 以演進的方向來看，服務的執行環境正在朝著「輕量、獨立」的方向前進。
 
-![https://ithelp.ithome.com.tw/upload/images/20250224/20168692KYGMlcIIIi.png](https://ithelp.ithome.com.tw/upload/images/20250224/20168692KYGMlcIIIi.png)
+![deployment-evolution](../pic/readme/deployment-evolution.png)
 
 
 ## 從單體式到微服務

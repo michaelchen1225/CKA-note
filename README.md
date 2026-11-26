@@ -83,7 +83,7 @@ Kubernetes 是目前最流行的 Container Orchestration 系統，不過學習�
 
 > 以演進的方向來看，服務的執行環境正在朝著「輕量、獨立」的方向前進。
 
-![https://ithelp.ithome.com.tw/upload/images/20250224/20168692KYGMlcIIIi.png](https://ithelp.ithome.com.tw/upload/images/20250224/20168692KYGMlcIIIi.png)
+![deployment-evolution](./pic/readme/deployment-evolution.png)
 
 ([圖片來源](https://kubernetes.io/docs/concepts/overview/))
 
@@ -99,7 +99,7 @@ Kubernetes 是目前最流行的 Container Orchestration 系統，不過學習�
 
 > 將服務中的每個小功能**獨立**出來，每個小功能彼此之間互相溝通、配合，對外看起來是一個服務整體，實際上則可以獨立的撰寫、除錯、部署、更新，在新增/刪除功能時也不用擔心影響到其他功能與整體服務。
 
-![https://ithelp.ithome.com.tw/upload/images/20250224/20168692U55D1dCLNp.png](https://ithelp.ithome.com.tw/upload/images/20250224/20168692U55D1dCLNp.png)
+![microservices](./pic/readme/microservices.png)
 
 > [圖片來源](https://microservices.io/patterns/microservices.html)
 
@@ -231,7 +231,7 @@ CKA 是一張證照，全稱為「Certified Kubernetes Administrator」，針對
 | 天數 | 主題|
 | --- | --- |
 | Day 15 |[Manual Scheduling(上)：nodeName & nodeSelector](CH1-to-6/03-Workloads-and-Scheduling/Day%2015%20-【Workloads%20&%20Scheduling】：Manual%20Scheduling(上)：nodeName%20&%20nodeSelector.md)
-| Day 16 |[Manual Scheduling(下)：Affinity & Taint](CH1-to-6/03-Workloads-and-Scheduling/Day%2016%20-【Workloads%20&%20Scheduling】：Manual%20Scheduling(下)：Affinity%20&%20Taint.md.md)
+| Day 16 |[Manual Scheduling(下)：Affinity & Taint](CH1-to-6/03-Workloads-and-Scheduling/Day%2016%20-【Workloads%20&%20Scheduling】：Manual%20Scheduling(下)：Affinity%20&%20Taint.md)
 | Day 17 |[Static Pod & DaemonSet](CH1-to-6/03-Workloads-and-Scheduling/Day%2017-【Workloads%20&%20Scheduling】：Static%20Pod%20&%20DaemonSet.md)
 | Day 18 |[*進階部署策略：Blue-Green & Canary](CH1-to-6/03-Workloads-and-Scheduling/Day%2018-【Workloads%20&%20Scheduling】：進階部署策略：Blue%20Green%20&%20Canary.md)
 | Day 19 |[資源管理 --- Pod QoS、LimitRange & ResourceQuota](CH1-to-6/03-Workloads-and-Scheduling/Day%2019-【Workloads%20&%20Scheduling】：資源管理%20---%20Pod%20QoS、LimitRange%20&%20ResourceQuota.md)
@@ -318,11 +318,11 @@ CKA 考試的及格分數為 66 分，筆者在今年八月(2024)順利通過了
 
 **考試成績：**
 
-![https://ithelp.ithome.com.tw/upload/images/20240819/20168692U2t6Q9lv6q.png](https://ithelp.ithome.com.tw/upload/images/20240819/20168692U2t6Q9lv6q.png)
+![cka-score](./pic/readme/cka-score.png)
 
 **證書：**
 
-![https://ithelp.ithome.com.tw/upload/images/20240819/20168692BoTtjh8w8g.png](https://ithelp.ithome.com.tw/upload/images/20240819/20168692BoTtjh8w8g.png)
+![cka-certificate](./pic/readme/cka-certificate.png)
 
 ### 今日小節
 

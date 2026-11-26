@@ -1,4 +1,4 @@
-# Day 16 -【Workloads & Scheduling】：Manual Scheduling(下)：Affinity & Taint.md
+# Day 16 -【Workloads & Scheduling】：Manual Scheduling(下)：Affinity & Taint
 
 ### 今日目標
 

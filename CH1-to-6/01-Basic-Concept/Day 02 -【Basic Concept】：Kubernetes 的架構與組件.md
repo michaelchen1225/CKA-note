@@ -241,7 +241,7 @@ Master Node 身為整個船隊的**總指揮**，除了擁有上述提到的三�
 
    Stacked etcd topology **至少**需要三台 Master Node 組成。其實我們前面介紹的就是 stacked etcd，也就是 Master Node 與 etcd 部署在同一台機器上，這樣的好處是容易部署與管理，但必須承擔同時失去 Master Node 與 etcd 的風險。
 
-![https://ithelp.ithome.com.tw/upload/images/20240821/201686925hY76eiygC.png](https://ithelp.ithome.com.tw/upload/images/20240821/201686925hY76eiygC.png)
+![stacked-etcd](../../pic/01/day02-stacked-etcd.png)
 
 [圖片來源](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/ha-topology/)
 
@@ -249,7 +249,7 @@ Master Node 身為整個船隊的**總指揮**，除了擁有上述提到的三�
 
   External etcd topology **至少**需要三台 Master Node 與三台 etcd server。 將 etcd 獨立部署在另一台機器上，這樣一這樣的好處是可以避免同時失去 Master Node 與 etcd，但部署複雜度較高，且需額外負擔 etcd server 的成本，比起 Stacked etcd 所需的 server 數量多出一倍。
   
-![https://ithelp.ithome.com.tw/upload/images/20240821/20168692PsNzn2GdZ3.png](https://ithelp.ithome.com.tw/upload/images/20240821/20168692PsNzn2GdZ3.png)
+![external-etcd](../../pic/01/day02-external-etcd.png)
 
 [圖片來源](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/ha-topology/)
 
