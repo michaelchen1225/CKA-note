@@ -363,7 +363,7 @@ kubectl describe deploy -n kube-system coredns
 
 > 我們會建立出三個 Pod 與兩個 service，分別是：
 
-![https://ithelp.ithome.com.tw/upload/images/20240907/20168692HTo0xcjNEN.png](https://ithelp.ithome.com.tw/upload/images/20240907/20168692HTo0xcjNEN.png)
+![test-env](../../pic/04/day20-test-env.png)
 
 > 實作目的：用 default-test 這個 Pod 來存取不同的 service，看看 DNS 的解析成果。
 

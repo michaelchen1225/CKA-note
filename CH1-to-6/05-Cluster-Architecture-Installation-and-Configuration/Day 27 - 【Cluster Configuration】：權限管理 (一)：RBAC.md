@@ -89,7 +89,7 @@ named group(/apis) | /apis/$GROUP_NAME/$VERSION | $GROUP_NAME/$VERSION
   * Deployment 屬於 **named group** 中的「apps群組」，所以 RESTful API 路徑是「/apis/apps/v1」，而 yaml 檔中的 apiVersion 是「apps/v1」。
 
 這裡是 k8s 的 API group 架構圖：
-![API group](23-1-api-group.png)
+![API group](../../pic/05/day27-api-groups.png)
 
 但如果真的不知道某個物件屬於哪個 API group，可以使用 `kubectl api-resources` 指令：
 

@@ -46,7 +46,7 @@ K8s 是一個容器編排平台，而被管理的容器會在 **Pod** 中執行�
 
 下圖為 Pod 與 container 的關係：
 
-![pod-and-container](../../cka圖庫/pod-container.png)
+![pod-and-container](../../pic/01/day02-pod-and-container.png)
 
 > 以船隊的比喻來說，Pod 就是船上的貨櫃，而容器就是貨櫃裡面的貨物。
 
@@ -125,7 +125,7 @@ K8s 是一個容器編排平台，而被管理的容器會在 **Pod** 中執行�
 
     我們知道容器的生命週期短，所以 IP 經常會因重啟而改變。為了讓大家能穩定的存取到 Pod，通常會使用 K8s 中的「[Service](https://ithelp.ithome.com.tw/articles/10346530)」提供一個固定 IP 或存取方式：
    
-    ![https://ithelp.ithome.com.tw/upload/images/20250611/20168692ck9dK1gKb0.png](https://ithelp.ithome.com.tw/upload/images/20250611/20168692ck9dK1gKb0.png)
+    ![service-to-pods](../../pic/01/day02-service-to-pods.png)
    
     而 Service 與 Pod 之間的流量轉發，都由 kube-proxy 負責。kube-porxy 會監控 Service 與 Pod 的變化，並將使用者發送到 Service 的流量正確的轉發到 Pod。
 
@@ -204,7 +204,7 @@ Master Node 身為整個船隊的**總指揮**，除了擁有上述提到的三�
 
 [官網](https://kubernetes.io/docs/concepts/architecture/)圖示：
 
-![Kubernetes Architecture](../../cka圖庫/kubernetes-cluster-architecture.png)
+![Kubernetes Architecture](../../pic/01/day02-cluster-architecture.png)
 
 
 結合以上介紹，我們來看一下「當使用者告訴 kube-apiserver 要建立一個 Pod 時，會發生了什麼事？」：

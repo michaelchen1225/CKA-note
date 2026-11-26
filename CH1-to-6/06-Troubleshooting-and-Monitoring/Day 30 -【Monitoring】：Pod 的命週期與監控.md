@@ -280,7 +280,7 @@ waiter-svc   192.168.1.4:80   4m51s
 
 到這裡，關於 Pod 的生命週期就告一段落了。這裡用一張圖來總結一下：
 
-![lifecycle](image.png)
+![lifecycle](../../pic/06/day30-pod-lifecycle.png)
 
 > 圖片來源：[Red Hat Blog：Kubernetes: A Pod's Life](https://www.redhat.com/en/blog/kubernetes-pods-life)
 
@@ -308,7 +308,7 @@ cAdvisor 是一個 container 的監控工具，監控著 container 的資源使�
 當我們在 Node 上部署 metrics-server 後，cAdvisor 會以 summary API 的形式將蒐集到的資訊傳送給 metrics-server，metrics-server 再將資訊儲存在 **memory** 中供使用者透過 API 來查詢，
 metrics-server 運作原理圖示如下：
 
-![metrics-server](17-1-metric-server.png)
+![metrics-server](../../pic/06/day30-metrics-server.png)
 
 ### 部署 metrics-server
 

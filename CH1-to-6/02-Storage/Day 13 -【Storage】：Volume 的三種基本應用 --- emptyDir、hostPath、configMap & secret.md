@@ -11,13 +11,13 @@
 
 在一般的電腦中，我們會將某顆硬碟(或分割槽)「掛載」到某個目錄下，例如下圖：
 
-![mount](26-1-normal-mount.png)
+![mount](../../pic/02/day13-disk-mount.png)
 
 在上圖中，「sda1」是一顆硬碟分割槽，用來保存「/home」中的資料，這種方式就稱為「掛載(mount)」，而/home就稱為「掛載點(mount point)」。
 
 在 k8s 中，上面的「電腦」就是 Pod 中的 container，而「硬碟」就是 Pod 中的「volume」，我們同樣以「掛載」的方式將一個 volume 掛載到 Pod 中的 container：
 
-![volume](26-2-volume.png)
+![volume](../../pic/02/day13-volume-mount.png)
 
 除了存放資料之外，volume 還有另一個用途: 讓 Pod 中的多個 container 共享資料。例如在 [Day 04](https://ithelp.ithome.com.tw/articles/10345796) 的「sidecar container」範例中，Pod 裡有兩個 container 需共享 log 資料，因此我們使用了一個 volume 來存放 log 資料。
 
@@ -96,7 +96,7 @@ status: {}
 
 在上面的 yaml 中，我們在「`spec.volumes`」底下定義了一個名為「shared-logs」的 volume，並分別掛載到 main-container  的 /var/log 和 sidecar-container 的 /logs 目錄下：
 
-![emptyDir](26-3-emptyDir.png)
+![emptyDir](../../pic/02/day13-emptydir.png)
 
 如此一來，一旦 main-container 寫入log 資料，sidecar-contaienr就能透過讀取掛載在自己 /logs 目錄下的 shared-logs，來收集 main-container 寫入的 data.log 資料。在 [Day 04](https://ithelp.ithome.com.tw/articles/10345796) 有測試過共享的效果，需要的話可以回去翻一下。
 
@@ -172,7 +172,7 @@ kubectl apply -f nginx.yaml
 
 > 如此一來，nginx 容器中的「/usr/share/nginx/html」底下就會是「/tmp/test-html」中的「index.html」:
 
-![hostPath](26-4-hostpath.png)
+![hostPath](../../pic/02/day13-hostpath.png)
 
 
 * 創建 Pod 後，透過 curl 來測試是不是有更新成我們自訂的html：
@@ -261,7 +261,7 @@ kubectl apply -f cm-secret.yaml
 
 > 其實 configMap 和 secret 的掛載方式基本相同。上面 yaml 中的掛載設定圖解如下：
 
-![cm-secret](26-5-cm-secret.png)
+![cm-secret](../../pic/02/day13-configmap-secret.png)
 
 
 * 建立 Pod 後，檢查是否有成功掛載 user-data-config：

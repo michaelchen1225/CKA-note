@@ -26,7 +26,7 @@
 
 假如使用者想要「看 dog 的圖片」，情況如下圖：
 
-![only-service](29-1-only-svc.png)
+![only-service](../../pic/04/day23-without-ingress.png)
 
 這樣的配置有以下缺點：
 
@@ -48,7 +48,7 @@
 
 以下為一張官網上的 [Ingress 圖示](https://kubernetes.io/docs/concepts/services-networking/ingress/)：
 
-![ingress](image.png)
+![ingress](../../pic/04/day23-ingress-official.png)
 
 上面的圖示中，我們可以看到 Ingress 的功能有以下幾點：
 
@@ -116,7 +116,7 @@ Ingress controller 有很多種，每種各有其特色與功能，可以參考[
 
   * `/watch-video/<file-path>`：watch-video 提供的影片 (ex. /watch-video/movie)
 
-![with-ingress](29-2-with-ingress.png)
+![with-ingress](../../pic/04/day23-with-ingress.png)
 
 (藍色的圓圈即 ingress class)
 

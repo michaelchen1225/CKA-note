@@ -312,7 +312,7 @@ Conditions:
 
 事實上，當你建立一個 Deployment，會自動建立 ReplicaSet 來負責維持 desired number。它們的關係如下圖：
 
-![https://ithelp.ithome.com.tw/upload/images/20230926/20161118emE0mmLEST.jpg](https://ithelp.ithome.com.tw/upload/images/20230926/20161118emE0mmLEST.jpg)
+![deployment-replicaset](../../pic/01/day06-deployment-replicaset.jpg)
 
 利用指令也可以看出這個關係：
 ```bash

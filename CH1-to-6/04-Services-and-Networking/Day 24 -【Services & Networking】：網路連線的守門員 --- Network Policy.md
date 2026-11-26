@@ -145,7 +145,7 @@ Hello, this is prod-user
 
 我們的目標是：只有 dev-user 可以連到 web 的 80/TCP，而 prod-user 不行，如下圖：
 
-![ingress](30-1-ingress.png)
+![ingress](../../pic/04/day24-netpol-ingress.png)
 
 因此我們設計了以下的 Network Policy：
 
@@ -290,7 +290,7 @@ prod-user 執行 curl 後，卻無法連到 web，符合預期狀況。
 
 > 保留原本 ingress 的設定，並且讓 web 只能對外連到 prod-user 的 80/TCP，但不能連到 dev-user。egress 的圖示如下：
 
-![egreess](30-2-egress.png)
+![egreess](../../pic/04/day24-netpol-egress.png)
 
 * 修改一下剛才的 Network Policy：
 ```yaml

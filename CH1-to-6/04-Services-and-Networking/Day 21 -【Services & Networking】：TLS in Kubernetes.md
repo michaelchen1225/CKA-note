@@ -109,7 +109,7 @@ Client 與 server 在 k8s 中的例子：
 
 因此，有鑑於各種 client 與 server 的通訊都需要加密保護，k8s cluster 整體的 PKI 架構如下：
 
-![PKI](21-k8s-tls.png)
+![PKI](../../pic/04/day21-k8s-pki.png)
 
 
 了解了 k8s 大概的 PKI 後，我們來看一個實際使用到這些憑證的例子：

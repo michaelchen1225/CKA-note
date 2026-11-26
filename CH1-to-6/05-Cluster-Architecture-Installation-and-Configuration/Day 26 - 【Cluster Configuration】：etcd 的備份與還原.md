@@ -37,7 +37,7 @@ etcd 是 k8s 的資料庫，使用 key-value 的方式來儲存 k8s 的重要資
 透過 etcd 的「command line client」--- **etcdctl**，我們可以用 snapshot(快照) 將 etcd 的資料備份下來，在日後以這張快照還原 etcd。
 
 備份與還原的基本流程圖如下:
-![etcd-snapshot](20-1-etcd-backup.png)
+![etcd-snapshot](../../pic/05/day26-etcd-backup-restore.png)
 
 ### 備份 etcd
 

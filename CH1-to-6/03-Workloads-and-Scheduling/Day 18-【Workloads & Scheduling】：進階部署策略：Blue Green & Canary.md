@@ -10,7 +10,7 @@
 
 在舊版本還在執行與對外開放服務的同時，將新版本也跑起來，經過測試後如果 OK，立即將所有的流量切換到新版本：
 
-![blue-green](blue-green.png)
+![blue-green](../../pic/03/day18-blue-green.png)
 
 這樣的部署策略有以下優點：
 
@@ -168,7 +168,7 @@ Hello! This is v2.
 
 Canary Deployment 會先對**少量**的使用者開放新版本，並觀察新版本的表現，如果沒有問題再逐步擴大開放的範圍，直到所有的使用者都使用新版本：
 
-![canary](canary.png)
+![canary](../../pic/03/day18-canary.png)
 
 這樣的部署策略有以下優點：
 

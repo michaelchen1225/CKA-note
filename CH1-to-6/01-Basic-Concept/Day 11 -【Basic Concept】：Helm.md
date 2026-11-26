@@ -477,7 +477,7 @@ upload:
 
 * 提交變更到 Gitlab、等待 CI 完成後，前往左邊選單中的 `Deploy -> Package registry` 查看丟上去的 helm package：
 
-  ![https://ithelp.ithome.com.tw/upload/images/20250206/20168692KEU5ey4qS5.png](https://ithelp.ithome.com.tw/upload/images/20250206/20168692KEU5ey4qS5.png)
+  ![gitlab-package-registry](../../pic/01/day11-gitlab-package-registry.png)
 
 
 * 將遠端的 helm repo 加入到 helm repo list 當中：
@@ -488,7 +488,7 @@ helm repo add  my-repo https://gitlab.com/api/v4/projects/<project-id>/packages/
 
 > gitlab 的 project-id 可以在 repo 首頁的右上角找到：
 
-  ![https://ithelp.ithome.com.tw/upload/images/20250206/20168692IFQLolDpKE.png](https://ithelp.ithome.com.tw/upload/images/20250206/20168692IFQLolDpKE.png)
+  ![gitlab-project-id](../../pic/01/day11-gitlab-project-id.png)
     
 
 * 加入後 update 一下：

@@ -56,7 +56,7 @@
 
 > [CKA 官網](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/)
 
-![https://ithelp.ithome.com.tw/upload/images/20240919/20168692C7muecLVZV.png](https://ithelp.ithome.com.tw/upload/images/20240919/20168692C7muecLVZV.png)
+![cka-official-site](../pic/appendix/cka-guide-official-site.png)
 
 CKA 的考試範圍與比重如下：
 
@@ -78,7 +78,7 @@ CKA 的考試費用為 395 美元，建議等到有折扣再報名會省很多�
 
 前往 [CKA 官網](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/) 即可報名考試，報名成功後會寄 email 通知：
 
-![https://ithelp.ithome.com.tw/upload/images/20240920/20168692A1q7kzGr5r.png](https://ithelp.ithome.com.tw/upload/images/20240920/20168692A1q7kzGr5r.png)
+![purchase-email](../pic/appendix/cka-guide-purchase-email.png)
 
 
 上面的 email 中最重要的是有一個「**My Portal**」的連結，這個連結超級重要，驗證姓名、預約考試、系統需求測試、考試須知、考試入口以及考試結果通通在這個 portal 上，建議用書籤先存起來。
@@ -99,7 +99,7 @@ CKA 的考試費用為 395 美元，建議等到有折扣再報名會省很多�
 
 在時間安排上，能預約的考試時段相當多，通常都能找到合適自己的考試時間。預約完成後，會寄 email 通知，裡面會說明只要不是考試開始前 24 小時，都可以隨時「取消」或「更改考試時間」：
 
-![https://ithelp.ithome.com.tw/upload/images/20240919/201686927XS5y1Pmv6.png](https://ithelp.ithome.com.tw/upload/images/20240919/201686927XS5y1Pmv6.png)
+![reschedule-policy](../pic/appendix/cka-guide-reschedule-policy.png)
 
 > 在預約的過程中，會提示你可以先上傳護照的照片，建議照做，因為可以節省考試當天身分驗證的時間，也可以避免鏡頭對焦不到護照、導致考官無法驗證身份的情況。
 
@@ -299,19 +299,19 @@ kubectl config use-context <cluster-name>
 
 考試的隔天，也就是 8/5 號的 14:50 我收到了結果通知的 email：
 
-![https://ithelp.ithome.com.tw/upload/images/20240919/20168692iTEP3Stk9m.png](https://ithelp.ithome.com.tw/upload/images/20240919/20168692iTEP3Stk9m.png)
+![result-email](../pic/appendix/cka-guide-result-email.png)
 
 我就按照提示去到「My Portal」查看成績：
 
-![https://ithelp.ithome.com.tw/upload/images/20240919/20168692XcVB3Myby4.png](https://ithelp.ithome.com.tw/upload/images/20240919/20168692XcVB3Myby4.png)
+![score](../pic/appendix/cka-guide-score.png)
 
 然後點「View Certificate」就可以下載證書了(證書是 PDF 檔)：
 
-![https://ithelp.ithome.com.tw/upload/images/20240919/20168692Q6YsRatHPx.png](https://ithelp.ithome.com.tw/upload/images/20240919/20168692Q6YsRatHPx.png)
+![certificate](../pic/appendix/cka-guide-certificate.png)
 
 另外在 email 中也有提到我獲得了一個在 [Credly](https://info.credly.com/) 上的電子徽章：
 
-![https://ithelp.ithome.com.tw/upload/images/20240919/20168692HgUuywL1IU.png](https://ithelp.ithome.com.tw/upload/images/20240919/20168692HgUuywL1IU.png)
+![credly-badge](../pic/appendix/cka-guide-credly-badge.png)
 
 [CKA: Certified Kubernetes Administrator](https://www.credly.com/badges/8bbbabf9-6f94-45e0-85db-1ea8e9d105e9/public_url)
 

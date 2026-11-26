@@ -89,4 +89,4 @@ K8s 累積了相當龐大且活躍的開源生態，其中各種的插件與應�
 
 從 plugin、solution、部署環境的高彈性選擇中不難看出，K8s 不會被某個雲端平台綁死，在轉換部署環境的陣痛期會比較短，這或許也是主流雲端平台都會提供 K8s 服務的原因之一。
 
-![alt text](image-8.png)
+![alt text](../pic/appendix/k8s-why-deployment-evolution.png)

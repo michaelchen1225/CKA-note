@@ -47,7 +47,7 @@ Service 會有自己的 IP 與 domain name，當第三者想存取 Service 背�
 
 另外，我們知道單單用一個 Pod 來部署服務是不可行的，所以我們使用一群 Pod (ReplicSet、Deployment) 來部署服務，而 Service 不只能代理一個 Pod，也可以代理一群 Pod，例如：
 
-![service](06-1-1-service.png)
+![service](../../pic/01/day09-service-to-pods.png)
 
 **補充：Endpoint**
 
@@ -93,7 +93,7 @@ kubectl exec -it <pod-name> -n <other-namespace> -- curl web-service.dev.svc.clu
 
 這種 Service 類型，會在**每個** Node 開放一個相同的 port，當外界有流量經過這個 port 時，就會被轉發到 Service，再經由 Service 轉發到 Pod：
 
-![nodeport](06-1-2-nodeport.png)
+![nodeport](../../pic/01/day09-nodeport.png)
 
 在這張圖中，有一些名詞需要注意：
 

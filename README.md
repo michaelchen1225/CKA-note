@@ -2,7 +2,7 @@
 
 ## 入門 Kubernetes
 
-![alt text](./cka圖庫/k8s-icon.png)
+![alt text](./pic/readme/k8s-icon.png)
 
 Kubernetes 是目前最流行的 Container Orchestration 系統，不過學習曲線在初期相當陡峭，而這個系列將會帶著初學者從認識 Kubernetes 開始，最終培養出足夠通過 CKA 的基礎能力。 
 
@@ -66,7 +66,7 @@ Kubernetes 是目前最流行的 Container Orchestration 系統，不過學習�
 
 以上種種的差異，都很可能發生經典的 "It works on my machine" 問題：
 
-![it-work-on-my-machine](./cka圖庫/mine-machine.jpg)
+![it-work-on-my-machine](./pic/readme/works-on-my-machine.jpg)
 
 因此，你可以用 Docker 把這個 Python 應用包進一個容器中，這裡列舉一些優點：
 
