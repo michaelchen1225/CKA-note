@@ -2,7 +2,7 @@
 
 ## 入門 Kubernetes
 
-![alt text](./pic/readme/k8s-icon.png)
+![k8s-icon](./pic/readme/k8s-icon.png)
 
 Kubernetes 是目前最流行的 Container Orchestration 系統，不過學習曲線在初期相當陡峭，而這個系列將會帶著初學者從認識 Kubernetes 開始，最終培養出足夠通過 CKA 的基礎能力。 
 
@@ -10,7 +10,7 @@ Kubernetes 是目前最流行的 Container Orchestration 系統，不過學習�
 
 > [為何使用 CKA 入門 Kubernetes ?](#用-cka-入門-kubernetes)
 
-這個系列共 31 篇文章，一天一篇可於一個月內讀完。內容主要聚焦於 CKA 的考試範圍，非考試範圍的內容可以參考另一個 repo：[Kubernetes notes](https://github.com/michaelchen1225/Kubernetes-note)
+本系列共 31 篇文章。讀者一天讀一篇，一個月內可以讀完。內容聚焦於 CKA 的考試範圍。考試範圍以外的內容，可以參考另一個 repo：[Kubernetes notes](https://github.com/michaelchen1225/Kubernetes-note)
 
 
 今天的內容會先介紹「雲原生」的概念並銜接到 Kubernetes 的起源與發展，最後簡單介紹章節規劃。
@@ -19,7 +19,7 @@ Kubernetes 是目前最流行的 Container Orchestration 系統，不過學習�
 
 讓我們從「雲原生 (Cloud Native)」開始談起。
 
-根據 CNCF(Cloud Native Computing Foundation) 的定義，雲原生旨在讓企業能在公有、私有、混合雲的環境中，建立和執行可擴展的「應用程式」，而這些應用則以**微服務**為架構，以**容器**為基礎在雲端上執行。
+CNCF(Cloud Native Computing Foundation) 對雲原生有一份[定義](https://github.com/cncf/toc/blob/main/DEFINITION.md)。根據這份定義，企業可以用雲原生的做法開發與部署「應用程式」。部署的環境可以是公有雲、私有雲或混合雲。開發與部署的方式是規模化、可程式化、可重複的。雲原生常用的技術與架構有**容器**、**微服務**、服務網格、不可變基礎設施和宣告式 API。CNCF 也說明，這份清單並不完整。
   
 總之，雲原生並不是一項技術，而是一個「生態」，該生態以容器技術為核心，發展出各式各樣的服務架構與技術，而企業則在雲端環境挑選合適的技術與服務架構，部署穩定、可擴展的應用服務給使用者。
 
@@ -29,57 +29,63 @@ Kubernetes 是目前最流行的 Container Orchestration 系統，不過學習�
 
 ## 從實體機到容器
 
-在團隊中開發一個應用服務(APP)時，無論選用什麼程式語言，一般要能「順利」的跑在以下三種地方：
+我們先想像一個情境：我們正在開發一個 Web API，用來查詢會員資料。程式寫好後不會直接上線，而是依序經過以下三種環境：
 
-* **你的電腦**：你的開發環境。
-* **組員的電腦**：組員的開發環境。
-* **伺服器**：APP 最終的部署環境，提供服務給使用者。
+* **開發環境**：工程師自己的電腦。工程師在這裡寫程式，並做初步的測試。
+* **測試環境**：模擬正式環境的伺服器。QA 人員或自動化測試在這裡驗證功能。
+* **正式環境(Production)**：提供服務給使用者的伺服器。
 
-以上三種環境其實就是三台「實體電腦」，但這三種環境如果要同時跑不同的 APP，可能會造成套件、版本、互搶資源等等的衝突。但為了隔離程式而購買多台實體機顯然不划算，因此有了「**虛擬機**」的出現。
+理想上，同一份程式在這三種環境的表現完全相同。但在早期的「實體機」時代，維運人員照著安裝文件(SOP)，一台一台手動安裝伺服器的執行環境。這種做法造成以下問題：
 
-在實體電腦上模擬出多個虛擬機，進而依需求對程式進行隔離，且在具備隔離性的同時，執行環境的遷移也比以往方便。
+* 測試環境裝的是 Python 3.10，正式環境還是 3.8。某個新語法在測試環境沒有問題，到了正式環境就報錯。
+* 工程師在開發時升級了某個套件，但沒有更新安裝文件。結果，正式環境的套件還是舊版。
+* 為了省錢，公司在一台伺服器上執行多個 APP。A 和 B 需要的套件版本不同。升級 A 的套件時，B 就會壞掉。
 
-> 舉例來說，你可以在你自己的筆電上安裝 VirtualBox 來開多台虛擬機，其中一台用來跑網頁應用、一台用來跑資料庫，另一台用來跑 Python 等等。
-
-> 假如你今天需要遷移一台虛擬機到你家裏的桌機，只要先在筆電上匯出虛擬機快照，回到家用桌機的 VirtualBox 匯入即可。
-
-
-不過虛擬機畢竟還是模擬了「一整台電腦」，每台虛擬機都擁有獨立的作業系統，帶對於 APP 「本身」來說，作業系統中的某些功能根本用不到，所以虛擬機還是顯得有些臃腫。所以後來就出現了**容器**。
-
-容器在具備「**高隔離性**」與「**環境轉移方便**」的同時，遠比虛擬機來的更加**輕量**。
-
-容器只需要打包「服務本身」與其「相依的執行環境」，而不需要包含整個作業系統，所以不像虛擬機那麼肥，還能做到「**執行環境的統一**」，避免了過去伺服器、虛擬機時代，因為套件、版本差異而出現「在工程師筆電上能跑，拿到伺服器上就跑不動」的情況。
-
-這裡簡單舉個容器的應用場景為例：
-
-有一個分組報告，你用 Python 寫了一個小應用。當你想把這個應用分享給組員時，對方可能遇到這些問題：
-
-* 他的電腦根本沒裝 Python
-
-* 缺少需要的 python 套件（如 pandas、flask 沒裝）
-
-* Python 版本不一樣（你用 3.10，他用 3.6，要叫他重灌嗎？)
-
-* 系統上的路徑、權限不一樣，導致 python 應用在讀取檔案時出錯
-
-* 你在 Windows 上開發程式，但組員 A 的筆電是 Mac，家裡的桌機是 Linux (例如 Ubuntu)
-
-以上種種的差異，都很可能發生經典的 "It works on my machine" 問題：
+這些差異最後都會變成經典的 "It works on my machine" 問題：
 
 ![it-work-on-my-machine](./pic/readme/works-on-my-machine.jpg)
 
-因此，你可以用 Docker 把這個 Python 應用包進一個容器中，這裡列舉一些優點：
+為了讓不同的 APP 互不干擾，後來出現了「**虛擬機(VM)**」。虛擬化技術可以把一台實體機切成多台 VM。每個 APP 在自己的 VM 中執行，所以升級 A 的套件不會影響 B。
 
-* **輕量化**：只包含必要的 Python 執行環境和套件，比虛擬機小得多。
+> 實務上，公司通常用虛擬化平台管理大量的 VM，例如 VMware vSphere 和 Proxmox。公司也可以直接在雲端平台上建立 VM，例如 AWS 和 GCP。
 
+不過，VM 還是模擬了「一整台電腦」。每台 VM 都有自己的作業系統。這造成以下問題：
 
-* **不依賴作業系統**：不管組員的電腦是 Windows、Linux、Mac，現在都只需安裝 Docker 即可。
+* APP 用不到作業系統中的很多功能，但這些功能還是會占用 CPU 與記憶體。
+* 維運人員必須替每台 VM 更新作業系統，並修補安全漏洞。VM 越多，這些工作就越多。
+* VM 裡的套件還是靠人工安裝時，執行環境不一致的問題還是會發生。
 
-* **容易轉移**：組員的電腦不需要安裝 python 與那些有的沒的套件，只需要安裝 Docker，就可以把這個 Python 應用跑起來(因為需要的環境都包進容器了！)。
+所以後來出現了**容器 (container)**。
 
-* **統一執行環境**：每次的執行環境都是一樣的，因為是同一個容器。
+容器只打包「APP 本身」和 APP「相依的執行環境」，例如 Python 3.10 和需要的套件。容器不包含整個作業系統，所以比 VM 輕量得多。
 
-* **隔離不同應用**：假設你又多寫了一個 Java 應用，那組員的桌機和筆電就需要額外安裝 Java 的執行環境與套件。不過在容器的時代，每台電腦都安裝 Docker，無論是什麼語言寫的應用程式，只要個別包成容器，就能透過 Docker 跑起來，且不會互相影響。
+在容器的時代，上線的流程會用到 3 個名詞：
+
+* **CI(Continuous Integration)**：自動建置與測試程式的流程。
+* **image**：CI 把程式碼和執行環境打包後的成品。
+* **image registry**：存放 image 的倉庫，例如 Docker Hub 和 Harbor。
+
+上線的流程通常如下：
+
+1. 工程師把程式碼推上 Git。
+2. CI 把程式碼和執行環境打包成 image `member-api:1.4.0`。`1.4.0` 是版本號。
+3. CI 把 image 推到 image registry。
+4. 測試環境從 image registry 拉下 `member-api:1.4.0` 並執行，用來驗證功能。
+5. 測試通過後，正式環境拉下**同一個** `member-api:1.4.0` 並執行。
+
+這裡的重點是：測試環境驗證過的 image，就是正式環境執行的 image。兩個環境只有「設定」不同，例如資料庫位址和帳號密碼。
+
+> 把設定從 image 中抽出來，存放在環境變數或設定檔中，是相當常見的做法。
+
+綜合以上，容器帶來以下好處：
+
+* **輕量化**：同一台伺服器上的容器，共用這台伺服器的作業系統。容器只打包 APP 需要的東西，所以比 VM 小得多。每台伺服器上，維運人員只維護一套作業系統。
+
+* **統一執行環境**：開發環境、測試環境和正式環境執行的都是同一個 image。「測試過的」就是「上線的」，所以 "It works on my machine" 的狀況大幅減少。
+
+* **容易轉移與退版**：把 APP 搬到另一台伺服器時，在新伺服器上拉下 image 並執行即可。新版本出問題時，改回上一版的 image 就能退版，例如 `member-api:1.3.0`。
+
+* **隔離不同 APP**：同一台伺服器上的 A、B 兩個 APP，各自帶著自己的套件版本。升級 A 的套件時，B 不會受到影響。
 
 > 以演進的方向來看，服務的執行環境正在朝著「輕量、獨立」的方向前進。
 
@@ -93,7 +99,7 @@ Kubernetes 是目前最流行的 Container Orchestration 系統，不過學習�
 
 而容器的出現，則讓微服務架構的實踐更加如魚得水。
 
-在以前單體式架構的時代，所有功能都寫在同一個單元，隨然開發上較方便且直覺，但一旦某個小功能出錯可能會牽連到整個服務，且除錯、新增或刪除功能、版本更新時除了會影響整個服務之外，光是單元測試就要花不少時間。
+在以前單體式架構的時代，所有功能都寫在同一個單元，雖然開發上較方便且直覺，但一旦某個小功能出錯可能會牽連到整個服務，且除錯、新增或刪除功能、版本更新時除了會影響整個服務之外，光是單元測試就要花不少時間。
 
 而微服務的設計理念則是：
 
@@ -121,11 +127,11 @@ Kubernetes 是目前最流行的 Container Orchestration 系統，不過學習�
 
 * 容器監控：如何有效的監控所有主機、容器的狀況？若發現容器壞了該如何復原？
 
-上述的問題的可說是分散式架構中，容器化應用的痛點。
+上述的問題可說是分散式架構中，容器化應用的痛點。
 
 核心問題在於，傳統容器引擎只負責「單一主機」上的容器，開發人員就得自行協調、設定、管理不同主機上的大量容器，管理難度相當高。這時，如果能有一個「一站式」的容器管理平台該有多好？
 
-因此在 2015 年，**Kubernetes** 誕生了。
+因此在 2014 年，Google 開源了 **Kubernetes**。
 
 ## 什麼是 Kubernetes？
 
@@ -134,7 +140,7 @@ Kubernetes 是目前最流行的 Container Orchestration 系統，不過學習�
 「Orchestration」可能乍看之下有點抽象，這裡以「交響曲」樂隊來舉例說明：
 
 * 樂隊的演出時，觀眾的聽感為一個整體，也就是交響曲，例如「貝多芬的第七號交響曲」。
-* 在同一首交響曲中，會使用到不同的樂器，不同的樂器要負責的 part 也不同，所以各樂器都會自己的「樂譜」。
+* 在同一首交響曲中，會使用到不同的樂器，不同的樂器要負責的 part 也不同，所以各樂器都會有自己的「樂譜」。
 * 樂隊會由指揮家來領導，指揮家得先理解交響樂的整體編排架構，才能指揮不同樂器和諧的演出，最終帶給觀眾一個完整、美好的聽覺體驗。
 * 而這些都來源於貝多芬寫曲時的「編排」。
 
@@ -157,7 +163,7 @@ Kubernetes 是目前最流行的 Container Orchestration 系統，不過學習�
 
 在目前微服務的架構下，可能有成百上千個容器，而這麼多容器該如何有效的管理，在目前 Kubernetes 就是最主流的解決方案。又因為 K 到 s 之間有 8 個字母，Kubernetes 常被簡稱為 K8s。
 
-K8s 的能夠做到以下幾點：
+K8s 能夠做到以下幾點：
 
   * **自動化部署與回滾**：當應用程式需要更新時，K8s 會「逐步」的更新這些應用，並確保應用程式的運行狀態符合你的期望。如果這些更新有問題，K8s 也能依照你的需求回滾到以前的版本。
 
@@ -167,13 +173,13 @@ K8s 的能夠做到以下幾點：
 
   * **水平擴展性** : 可以輕鬆擴展或縮減應用程式的規模，彈性的調整容器的數量，最佳化基礎設施資源的使用效率。
 
-  * **跨主機的容器編排**：上述的特點其實不一定需要 K8s 就能做到，例如 docker 搭配 Autoscaler 就能做到自動擴展容器。「編排(orchestration)」可謂是 K8s 的精隨，從容器化應用的定義、排程、調度、監控、安全性管理、資源分配等等都能在 K8s 上設定，只要設定好了後面就交給 K8s 自動完成。另外 K8s 本身為分散式架構，特別適合處理容器跑在多台主機上的場景(只需針對 K8s 設定，而非跑到個別主機上手動管理)。
+  * **跨主機的容器編排**：上述的特點其實不一定需要 K8s 就能做到。例如，AWS 的 Amazon ECS 有 Service Auto Scaling 功能。這個功能可以依照 CPU 或記憶體的使用量，自動增減 task（一組容器）的數量。「編排(orchestration)」可謂是 K8s 的精髓，從容器化應用的定義、排程、調度、監控、安全性管理、資源分配等等都能在 K8s 上設定，只要設定好了後面就交給 K8s 自動完成。另外 K8s 本身為分散式架構，特別適合處理容器跑在多台主機上的場景(只需針對 K8s 設定，而非跑到個別主機上手動管理)。
   
 另外， K8s 有一個重要特點，就是「開源」。
 
 K8s 累積了相當龐大且活躍的開源生態，其中各種的插件與應用涵蓋了各式各樣的範圍，例如偏向底層的「Container Network Interface Plugin」，到「監控(Monitoring)」的各種 solution，使用者都能自行挑選。
 
-在應用場景上，Kubernetes 可用於前面提到的「微服務」，或是 CI/CD 等 DevOps 環境中。雖然 Kuberentes 起源於雲原生，但也可以部署在本地環境中，在部署環境的選擇上也有相當的彈性。
+在應用場景上，Kubernetes 可用於前面提到的「微服務」，或是 CI/CD 等 DevOps 環境中。雖然 Kubernetes 起源於雲原生，但也可以部署在本地環境中，在部署環境的選擇上也有相當的彈性。
 
 從 plugin、solution、部署環境的高彈性選擇中不難看出，K8s 不會被某個雲端平台綁死，在轉換部署環境的陣痛期會比較短，這或許也是主流雲端平台都會提供 K8s 服務的原因之一。
 
@@ -202,6 +208,8 @@ CKA 是一張證照，全稱為「Certified Kubernetes Administrator」，針對
 
 ### 章節規劃
 
+> 標 `*` 的主題不在 CKA 考綱內。
+
 1. **Basic concept**：
 
 | 天數 | 主題|
@@ -214,7 +222,7 @@ CKA 是一張證照，全稱為「Certified Kubernetes Administrator」，針對
 | Day 07 |[Rolling Update & Rollback](CH1-to-6/01-Basic-Concept/Day%2007%20-【Basic%20Concept】：Rolling%20Update%20&%20Rollback.md)
 | Day 08 |[Namespace](CH1-to-6/01-Basic-Concept/Day%2008%20-【Basic%20Concept】：Namespace.md)
 | Day 09 |[Service](CH1-to-6/01-Basic-Concept/Day%2009%20-【Basic%20Concept】：Service.md)
-| Day 10 |[kubectl 基本操作彙整](CH1-to-6/01-Basic-Concept/Day%2010%20-【Basic%20Concept】：kubectl%20基本指令彙整.md)
+| Day 10 |[kubectl 基本指令彙整](CH1-to-6/01-Basic-Concept/Day%2010%20-【Basic%20Concept】：kubectl%20基本指令彙整.md)
 | Day 11 |[專案的打包與部署 --- Helm](CH1-to-6/01-Basic-Concept/Day%2011%20-【Basic%20Concept】：Helm.md)
 
 2. **Storage**：
@@ -244,7 +252,7 @@ CKA 是一張證照，全稱為「Certified Kubernetes Administrator」，針對
 | Day 21 |[TLS/SSL in Kubernetes](CH1-to-6/04-Services-and-Networking/Day%2021%20-【Services%20&%20Networking】：TLS%20in%20Kubernetes.md)
 | Day 22 |[憑證管理與kubeconfig](CH1-to-6/04-Services-and-Networking/Day%2022%20-【Services%20&%20Networking】：憑證管理與kubeconfig.md)
 | Day 23 |[Service 的路由 --- Ingress](CH1-to-6/04-Services-and-Networking/Day%2023%20-【Services%20&%20Networking】：Service%20的路由%20---%20Ingress.md)
-| Day 24 |[Pod 的守門員 --- Network Policy](CH1-to-6/04-Services-and-Networking/Day%2024%20-【Services%20&%20Networking】：網路連線的守門員%20---%20Network%20Policy.md)
+| Day 24 |[網路連線的守門員 --- Network Policy](CH1-to-6/04-Services-and-Networking/Day%2024%20-【Services%20&%20Networking】：網路連線的守門員%20---%20Network%20Policy.md)
 
 5. **Cluster Configuration**：
 
@@ -288,31 +296,42 @@ Services & Networking | 20%
 
 > 五大領域下面還有更細的子領域，可參考 [CKA 官網](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/#)
 
-### **重要提醒**：CKA 2025 改版
+### **重要提醒**：CKA 考綱改版
 
-最近(2025/4)筆者在 Reddit 上閒逛的時候，發現有篇文章討論了 CKA 考試內容的更新，原文連結在[這裡](https://www.reddit.com/r/CKAExam/comments/1jbi4iw/discussion_of_the_updated_feb_18th_2025_cka_exam/)，以下大概說明一下目前的改動有哪些：
+CKA 在 2025/2/18 [改版](https://training.linuxfoundation.org/certified-kubernetes-administrator-cka-program-changes/)。新的考試內容和筆者在 2024 年 8 月考的版本差異很大。以下用 CNCF 公布的考綱 PDF，比較 v1.30 和目前的 v1.37。
 
-* 增加新的考試主題，例如 Helm、Kustomize、CRD、Gateway API、HPA 等等。
-* 考試難度增加，以前更多的是找文件上的 YAML 改改，現在更注重故障排除的能力。
-* 移除了一些必考題，例如 ETCD 的備份與還原。
-* 根據一些考生的留言，考試出現了他們在準備時沒看過、不熟的東西，例如使用 dpkg、CRD 等等。
+> 考綱 PDF 可以在 CNCF 的 [cncf/curriculum](https://github.com/cncf/curriculum) 下載。
 
-關於 Helm 與 Kustomize 的部分，筆者已經更新於「[Kubernetes-note](https://github.com/michaelchen1225/Kubernetes-note)」中，不過其他的部分就只能等到之後有空再來更新了。如果你是 2025/2/18 CKA 改版後的考生，請務必留意這些更動內容，Google 搜尋「 Updated Feb 18th 2025 CKA Exam」就能找到相關的討論與資訊。
+五大領域與權重都沒有改變。以下項目是 v1.37 新增或擴大的：
 
-總而言之，新的考試題目與筆者在去年(2024)八月份已經截然不同，請考生要額外留意以下主題：
+| 領域 | v1.37 考綱原文 |
+| --- | --- |
+| Cluster Architecture, Installation & Configuration | Use Helm and Kustomize to install cluster components |
+| Cluster Architecture, Installation & Configuration | Understand extension interfaces (CNI, CSI, CRI, etc.) |
+| Cluster Architecture, Installation & Configuration | Understand CRDs, install and configure operators |
+| Cluster Architecture, Installation & Configuration | Implement and configure a highly-available control plane |
+| Workloads & Scheduling | Configure workload autoscaling |
+| Workloads & Scheduling | Configure Pod admission and scheduling (limits, node affinity, etc.) |
+| Services & Networking | Define and enforce Network Policies |
+| Services & Networking | Use the Gateway API to manage Ingress traffic |
+| Storage | Implement storage classes and dynamic volume provisioning |
 
-* Helm & Kustomize
-* CRD
-* Gateway API
-* HPA、VPA
-* Gateway API
-* 安裝 Container Runtime
+v1.37 的考綱中，沒有「Implement etcd backup and restore」這一項。不過，考綱是能力的大綱，不是題目清單。所以 etcd 的備份與還原還是值得練熟。
 
-好消息是報名考試後的模擬考 Killer.sh 也更新了他們的考題，所以還是能拿模擬考的分數來衡量自己是否準備好了。
+> 改版後，有考生在 Reddit 上分享考試心得（[原文連結](https://www.reddit.com/r/CKAExam/comments/1jbi4iw/discussion_of_the_updated_feb_18th_2025_cka_exam/)）。討論中提到兩點：
+>
+> * 考試更注重故障排除的能力。
+> * 考試中出現了準備時沒看過的操作，例如 dpkg。
+>
+> 這些是考生的回報，不是官方資訊。
+
+關於 Helm 與 Kustomize，筆者已經更新在「[Kubernetes-note](https://github.com/michaelchen1225/Kubernetes-note)」中。筆者會把其他新增主題的筆記，陸續補在[附錄](./附錄)。
+
+好消息是，報名考試後，LF 提供 2 次 Killer.sh 模擬考。LF 說明，模擬考的題目和正式考試的題目相似。
 
 ---
 
-CKA 考試的及格分數為 66 分，筆者在今年八月(2024)順利通過了考試：
+CKA 考試的及格分數為 66 分，筆者在 2024 年 8 月順利通過了考試：
 
 > [我的 CKA 攻略](./附錄/CKA%20攻略：我是如何滿分一次通過的？.md)
 
@@ -324,7 +343,7 @@ CKA 考試的及格分數為 66 分，筆者在今年八月(2024)順利通過了
 
 ![cka-certificate](./pic/readme/cka-certificate.png)
 
-### 今日小節
+### 今日小結
 
 今天我們從雲原生談起，從容器、微服務談到了 Kubernetes，簡單介紹了 Kubernetes 的特色，其中最重要的特色就是「彈性」，從容器編排、插件、部署環境等等，我們都能自行選擇、規劃。
 
