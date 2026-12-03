@@ -302,7 +302,7 @@ Services & Networking | 20%
 
 ### **重要提醒**：CKA 考綱改版
 
-CKA 在 2025/2/18 [改版](https://training.linuxfoundation.org/certified-kubernetes-administrator-cka-program-changes/)。新的考試內容和筆者在 2024 年 8 月考的版本差異很大。以下用 CNCF 公布的考綱 PDF，比較 v1.30 和目前的 v1.37。
+CKA 在 2025/2/18 [改版](https://training.linuxfoundation.org/certified-kubernetes-administrator-cka-program-changes/)。新的考試內容和筆者在 2024 年 8 月考的版本有些差異。以下用 CNCF 公布的考綱 PDF，比較 v1.30 和目前的 v1.37。
 
 > 考綱 PDF 可以在 CNCF 的 [cncf/curriculum](https://github.com/cncf/curriculum) 下載。
 
@@ -331,7 +331,7 @@ v1.37 的考綱中，沒有「Implement etcd backup and restore」這一項。�
 
 關於 Helm 與 Kustomize，筆者已經更新在「[Kubernetes-note](https://github.com/michaelchen1225/Kubernetes-note)」中。筆者會把其他新增主題的筆記，陸續補在[附錄](./附錄)。
 
-好消息是，報名考試後，LF 提供 2 次 Killer.sh 模擬考。LF 說明，模擬考的題目和正式考試的題目相似。
+好消息是報名考試後的模擬考 Killer.sh 也更新了他們的考題，所以還是能拿模擬考的分數來衡量自己是否準備好了。
 
 ---
 
