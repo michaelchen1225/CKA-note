@@ -19,7 +19,9 @@ Kubernetes 是目前最流行的 Container Orchestration 系統，不過學習�
 
 讓我們從「雲原生 (Cloud Native)」開始談起。
 
-CNCF(Cloud Native Computing Foundation) 對雲原生有一份[定義](https://github.com/cncf/toc/blob/main/DEFINITION.md)。根據這份定義，企業可以用雲原生的做法開發與部署「應用程式」。部署的環境可以是公有雲、私有雲或混合雲。開發與部署的方式是規模化、可程式化、可重複的。雲原生常用的技術與架構有**容器**、**微服務**、服務網格、不可變基礎設施和宣告式 API。CNCF 也說明，這份清單並不完整。
+根據 CNCF(Cloud Native Computing Foundation) 的[定義](https://github.com/cncf/toc/blob/main/DEFINITION.md)，雲原生是一套開發與部署「應用程式」的做法。開發與部署的方式是規模化、可程式化、**可重複**的。部署的環境可以是公有雲、私有雲或混合雲。
+
+雲原生常用的技術與架構有**容器 (container)**、**微服務 (microservices)** 和服務網格 (service mesh)。
   
 總之，雲原生並不是一項技術，而是一個「生態」，該生態以容器技術為核心，發展出各式各樣的服務架構與技術，而企業則在雲端環境挑選合適的技術與服務架構，部署穩定、可擴展的應用服務給使用者。
 
@@ -55,7 +57,7 @@ CNCF(Cloud Native Computing Foundation) 對雲原生有一份[定義](https://gi
 * 維運人員必須替每台 VM 更新作業系統，並修補安全漏洞。VM 越多，這些工作就越多。
 * VM 裡的套件還是靠人工安裝時，執行環境不一致的問題還是會發生。
 
-所以後來出現了**容器 (container)**。
+所以後來出現了**容器**。
 
 容器只打包「APP 本身」和 APP「相依的執行環境」，例如 Python 3.10 和需要的套件。容器不包含整個作業系統，所以比 VM 輕量得多。
 
